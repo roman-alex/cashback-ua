@@ -92,6 +92,8 @@ interface SourceBadge {
 }
 
 export function formatRewardValue(offer: EvaluatedOffer) {
+  if (offer.offer.reward.type === "benefit") return "Бонус";
+
   if (offer.offer.reward.type === "fixed") {
     return formatMoney(offer.offer.reward.value);
   }

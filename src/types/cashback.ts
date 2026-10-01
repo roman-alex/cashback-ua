@@ -65,7 +65,7 @@ export interface CashbackOffer {
   merchantIds: string[];
   mccCodes: string[];
   reward: {
-    type: "percent" | "fixed";
+    type: "percent" | "fixed" | "benefit";
     value: number;
     maxAmount: number | null;
     currency: "UAH";

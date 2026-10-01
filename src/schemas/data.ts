@@ -73,10 +73,13 @@ export const cashbackOfferSchema = z.object({
   merchantIds: z.array(idSchema),
   mccCodes: z.array(mccSchema),
   reward: z.object({
-    type: z.enum(["percent", "fixed"]),
-    value: z.number().positive(),
+    type: z.enum(["percent", "fixed", "benefit"]),
+    value: z.number().nonnegative(),
     maxAmount: z.number().positive().nullable(),
     currency: z.literal("UAH"),
+  }).refine((reward) => reward.type === "benefit" ? reward.value === 0 : reward.value > 0, {
+    message: "Benefits must have value 0; monetary rewards must be positive",
+    path: ["value"],
   }),
   fundingSources: z.array(fundingSourceSchema).min(1),
   channels: z.array(paymentChannelSchema).min(1),

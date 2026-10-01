@@ -2639,5 +2639,240 @@
     ],
     "mccCodes": [],
     "active": true
+  },
+  {
+    "id": "calvin-klein",
+    "name": "Calvin Klein",
+    "aliases": [
+      "Кельвін Кляйн"
+    ],
+    "categoryIds": [
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "tommy-hilfiger",
+    "name": "Tommy Hilfiger",
+    "aliases": [
+      "Томмі Хілфігер"
+    ],
+    "categoryIds": [
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "apteka-optovykh-tsin",
+    "name": "Аптека оптових цін",
+    "aliases": [
+      "Аптека оптових ц.",
+      "АОЦ"
+    ],
+    "categoryIds": [
+      "pharmacies"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "monomarket",
+    "name": "monomarket",
+    "aliases": [
+      "мономаркет"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "goodevas",
+    "name": "Goodevas",
+    "aliases": [
+      "Гудевас"
+    ],
+    "categoryIds": [
+      "toys"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sleepsharm",
+    "name": "SleepSharm",
+    "aliases": [
+      "СліпШарм"
+    ],
+    "categoryIds": [
+      "home"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "gudzyk",
+    "name": "GUDZYK",
+    "aliases": [
+      "Ґудзик",
+      "Гудзик"
+    ],
+    "categoryIds": [
+      "bags"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "temu",
+    "name": "TEMU",
+    "aliases": [],
+    "categoryIds": [
+      "multimarkets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "youcontrol",
+    "name": "YouControl",
+    "aliases": [],
+    "categoryIds": [
+      "software"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "opendatabot",
+    "name": "Opendatabot",
+    "aliases": [],
+    "categoryIds": [
+      "software"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "aws",
+    "name": "Amazon Web Services",
+    "aliases": [],
+    "categoryIds": [
+      "cloud-services"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "youscan",
+    "name": "YouScan",
+    "aliases": [],
+    "categoryIds": [
+      "software"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "epicentr",
+    "name": "Епіцентр",
+    "aliases": [],
+    "categoryIds": [
+      "hardware-stores"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "m-gear",
+    "name": "M-GEAR",
+    "aliases": [
+      "М-Гір"
+    ],
+    "categoryIds": [
+      "shoes",
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "waudog",
+    "name": "WAUDOG",
+    "aliases": [
+      "ВауДог"
+    ],
+    "categoryIds": [
+      "pets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "total-fitness",
+    "name": "Total Fitness",
+    "aliases": [
+      "Тотал Фітнес"
+    ],
+    "categoryIds": [
+      "fitness"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "zolota-sribna-kraina",
+    "name": "Золота Країна та Sribna Kraina",
+    "aliases": [
+      "Золота Країна",
+      "Срібна Країна",
+      "Sribna Kraina"
+    ],
+    "categoryIds": [
+      "jewelry"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "yakava",
+    "name": "YAKAVA",
+    "aliases": [
+      "Якава"
+    ],
+    "categoryIds": [
+      "coffee"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "mio-mio",
+    "name": "Mio Mio",
+    "aliases": [
+      "Міо Міо"
+    ],
+    "categoryIds": [
+      "clothing",
+      "shoes"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "apteka-dobroho-dnia",
+    "name": "Аптека Доброго Дня",
+    "aliases": [
+      "Аптека Доброго Дня",
+      "Аптека доброго дня"
+    ],
+    "categoryIds": [
+      "pharmacies"
+    ],
+    "mccCodes": [],
+    "active": true
   }
 ]
