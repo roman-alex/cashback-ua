@@ -783,5 +783,49 @@
       "privat24",
       "p2p"
     ]
+  },
+  {
+    "id": "artificial-intelligence",
+    "name": "Штучний інтелект",
+    "aliases": [
+      "ШІ",
+      "AI",
+      "artificial intelligence",
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "mccCodes": []
+  },
+  {
+    "id": "home-internet",
+    "name": "Домашній інтернет",
+    "aliases": [
+      "інтернет для дому",
+      "home internet",
+      "провайдер"
+    ],
+    "mccCodes": []
+  },
+  {
+    "id": "beauty-salons",
+    "name": "Салони краси",
+    "aliases": [
+      "салон краси",
+      "beauty salon",
+      "б’юті-послуги"
+    ],
+    "mccCodes": []
+  },
+  {
+    "id": "subscriptions",
+    "name": "Підписки на видання",
+    "aliases": [
+      "медіа",
+      "новини",
+      "підписка",
+      "news"
+    ],
+    "mccCodes": []
   }
 ]

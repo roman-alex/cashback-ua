@@ -2874,5 +2874,140 @@
     ],
     "mccCodes": [],
     "active": true
+  },
+  {
+    "id": "parallel-market",
+    "name": "Parallel Market",
+    "categoryIds": [
+      "products"
+    ],
+    "aliases": [
+      "Паралель Маркет"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "fitomarket",
+    "name": "Фітомаркет",
+    "categoryIds": [
+      "beauty",
+      "medical"
+    ],
+    "aliases": [
+      "Fitomarket"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "domoro",
+    "name": "Domoro",
+    "categoryIds": [
+      "home"
+    ],
+    "aliases": [
+      "Доморо"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "vodafone-home-internet",
+    "name": "Інтернет для дому Vodafone",
+    "categoryIds": [
+      "home-internet"
+    ],
+    "aliases": [
+      "Vodafone",
+      "Водафон"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "zoocomplex",
+    "name": "ZooComplex",
+    "aliases": [
+      "Зоокомплекс",
+      "Zoo Complex"
+    ],
+    "categoryIds": [
+      "pets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "zolotyi-vik",
+    "name": "Золотий Вік",
+    "aliases": [],
+    "categoryIds": [
+      "jewelry"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "svit-matratsiv",
+    "name": "Світ Матраців",
+    "aliases": [],
+    "categoryIds": [
+      "home"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "one-love-coffee",
+    "name": "ONE LOVE COFFEE",
+    "aliases": [],
+    "categoryIds": [
+      "coffee"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "belli-denti",
+    "name": "BELLI DENTI",
+    "aliases": [],
+    "categoryIds": [
+      "beauty"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sezon",
+    "name": "SEZON",
+    "aliases": [],
+    "categoryIds": [
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "ukrainska-pravda",
+    "name": "Українська правда",
+    "aliases": [],
+    "categoryIds": [
+      "subscriptions"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sunfill",
+    "name": "SUNFILL",
+    "aliases": [
+      "Санфіл"
+    ],
+    "categoryIds": [
+      "products"
+    ],
+    "mccCodes": [],
+    "active": true
   }
 ]
