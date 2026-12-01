@@ -3009,5 +3009,336 @@
     ],
     "mccCodes": [],
     "active": true
+  },
+  {
+    "id": "pizza-day",
+    "name": "Pizza Day",
+    "aliases": [
+      "PizzaDay",
+      "Піца Дей",
+      "Піцца Дей"
+    ],
+    "categoryIds": [
+      "restaurants"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "dnipro-m",
+    "name": "Dnipro-M",
+    "aliases": [
+      "Дніпро-М",
+      "Dnipro M"
+    ],
+    "categoryIds": [
+      "tools"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "upg",
+    "name": "UPG",
+    "aliases": [
+      "ЮПІДЖІ"
+    ],
+    "categoryIds": [
+      "fuel"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "ideyka",
+    "name": "Ideyka",
+    "aliases": [
+      "Ідейка"
+    ],
+    "categoryIds": [
+      "active-leisure"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "green-chef",
+    "name": "GREEN CHEF",
+    "aliases": [
+      "Грін Шеф"
+    ],
+    "categoryIds": [
+      "healthy-food"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "playstation",
+    "name": "PlayStation",
+    "aliases": [
+      "PS Store",
+      "Плейстейшн"
+    ],
+    "categoryIds": [
+      "gaming"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "aliases": [
+      "YouTube Premium",
+      "Ютуб"
+    ],
+    "categoryIds": [
+      "entertainment",
+      "subscriptions"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "chatgpt",
+    "name": "ChatGPT",
+    "aliases": [
+      "ChatGPT Plus",
+      "Чат GPT"
+    ],
+    "categoryIds": [
+      "artificial-intelligence",
+      "subscriptions"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "aliases": [
+      "Нетфлікс"
+    ],
+    "categoryIds": [
+      "entertainment",
+      "subscriptions"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "compbest",
+    "name": "COMPBEST",
+    "aliases": [
+      "Компбест"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "grand-group-partners",
+    "name": "Гранд Груп Партнерс",
+    "aliases": [
+      "Grand Group Partners",
+      "GGP",
+      "Гранд Груп"
+    ],
+    "categoryIds": [
+      "legal-accounting"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "chudo-ostriv",
+    "name": "Чудо острів",
+    "aliases": [
+      "Чудо-острів"
+    ],
+    "categoryIds": [
+      "toys"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "rozmova",
+    "name": "Rozmova",
+    "aliases": [
+      "Розмова"
+    ],
+    "categoryIds": [
+      "psychotherapy"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "comfy",
+    "name": "COMFY",
+    "aliases": [
+      "Комфі"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sinsay",
+    "name": "Sinsay",
+    "aliases": [
+      "Сінсей"
+    ],
+    "categoryIds": [
+      "clothing",
+      "shoes"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "pinky-boo",
+    "name": "Pinky Boo",
+    "aliases": [
+      "Пінкі Бу"
+    ],
+    "categoryIds": [
+      "beauty"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "shvydki-znannia",
+    "name": "Швидкі знання",
+    "aliases": [],
+    "categoryIds": [
+      "education"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "biotus",
+    "name": "Biotus",
+    "aliases": [
+      "Біотус"
+    ],
+    "categoryIds": [
+      "pharmacies",
+      "beauty",
+      "supplements"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "karabas",
+    "name": "Karabas.com",
+    "aliases": [
+      "Карабас"
+    ],
+    "categoryIds": [
+      "entertainment",
+      "tickets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "viva",
+    "name": "Viva",
+    "aliases": [
+      "Віва",
+      "Клініка Viva"
+    ],
+    "categoryIds": [
+      "medical"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "flowers-ua",
+    "name": "Flowers.ua",
+    "aliases": [
+      "Flowers"
+    ],
+    "categoryIds": [
+      "flowers"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "bigl",
+    "name": "Bigl.ua",
+    "aliases": [
+      "Bigl",
+      "Бігль"
+    ],
+    "categoryIds": [
+      "multimarkets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "evzuttya",
+    "name": "Evzuttya.com.ua",
+    "aliases": [
+      "Євзуття",
+      "eVzuttya"
+    ],
+    "categoryIds": [
+      "shoes"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "modivo",
+    "name": "modivo.ua",
+    "aliases": [
+      "MODIVO",
+      "Модіво"
+    ],
+    "categoryIds": [
+      "clothing",
+      "shoes"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "kontramarka",
+    "name": "Kontramarka.ua",
+    "aliases": [
+      "Контрамарка"
+    ],
+    "categoryIds": [
+      "entertainment",
+      "tickets"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "antoshka",
+    "name": "Antoshka.ua",
+    "aliases": [
+      "Антошка"
+    ],
+    "categoryIds": [
+      "toys"
+    ],
+    "mccCodes": [],
+    "active": true
   }
 ]
