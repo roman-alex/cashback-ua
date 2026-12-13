@@ -22,6 +22,7 @@ export interface CashbackCategory {
   id: string;
   name: string;
   aliases: string[];
+  parentIds?: string[];
   mccCodes: string[];
 }
 
@@ -65,13 +66,16 @@ export interface CashbackOffer {
   merchantIds: string[];
   mccCodes: string[];
   reward: {
-    type: "percent" | "fixed" | "benefit";
+    type: "percent" | "fixed" | "benefit" | "points";
+    promotion?: "discount" | "promo-code";
     value: number;
+    rates?: Record<FundingSource, number | null>;
+    upTo?: boolean;
     maxAmount: number | null;
     currency: "UAH";
   };
   fundingSources: FundingSource[];
-  channels: PaymentChannel[];
+  channels: PaymentChannel[] | null;
   activation: {
     mode: ActivationMode;
     requiredBeforePurchase: boolean;
@@ -79,6 +83,8 @@ export interface CashbackOffer {
     actionUrl: string | null;
   };
   conditions: {
+    locked?: boolean;
+    categoryLimit?: number;
     minPurchaseAmount: number | null;
     firstPurchaseOnly: boolean;
     newCustomerOnly: boolean;
@@ -87,6 +93,7 @@ export interface CashbackOffer {
   };
   validFrom: string;
   validTo: string;
+  expiry?: "estimated" | "unknown";
   source: {
     type: "official" | "editorial" | "manual" | "community";
     url: string | null;
@@ -109,6 +116,8 @@ export type SearchMatchType =
   | "merchant-alias"
   | "category"
   | "category-alias"
+  | "parent-category"
+  | "child-category"
   | "text";
 
 export interface OfferSearchMatch {
@@ -118,6 +127,8 @@ export interface OfferSearchMatch {
 
 export interface EvaluatedOffer {
   offer: CashbackOffer;
+  rewardValue: number | null;
+  preferredSource?: FundingSource;
   isCurrentlyValid: boolean;
   isApplicable: boolean;
   match: OfferSearchMatch;

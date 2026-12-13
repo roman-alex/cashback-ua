@@ -29,6 +29,7 @@ export const cashbackCategorySchema = z.object({
   id: idSchema,
   name: z.string().min(1),
   aliases: z.array(z.string().min(1)),
+  parentIds: z.array(idSchema).optional(),
   mccCodes: z.array(mccSchema),
 });
 
@@ -73,8 +74,11 @@ export const cashbackOfferSchema = z.object({
   merchantIds: z.array(idSchema),
   mccCodes: z.array(mccSchema),
   reward: z.object({
-    type: z.enum(["percent", "fixed", "benefit"]),
+    type: z.enum(["percent", "fixed", "benefit", "points"]),
+    promotion: z.enum(["discount", "promo-code"]).optional(),
     value: z.number().nonnegative(),
+    rates: z.record(fundingSourceSchema, z.number().min(0).max(100).nullable()).optional(),
+    upTo: z.boolean().optional(),
     maxAmount: z.number().positive().nullable(),
     currency: z.literal("UAH"),
   }).refine((reward) => reward.type === "benefit" ? reward.value === 0 : reward.value > 0, {
@@ -82,7 +86,7 @@ export const cashbackOfferSchema = z.object({
     path: ["value"],
   }),
   fundingSources: z.array(fundingSourceSchema).min(1),
-  channels: z.array(paymentChannelSchema).min(1),
+  channels: z.array(paymentChannelSchema).min(1).nullable(),
   activation: z.object({
     mode: activationModeSchema,
     requiredBeforePurchase: z.boolean(),
@@ -90,6 +94,8 @@ export const cashbackOfferSchema = z.object({
     actionUrl: z.string().url().nullable(),
   }),
   conditions: z.object({
+    locked: z.boolean().optional(),
+    categoryLimit: z.number().int().positive().optional(),
     minPurchaseAmount: z.number().positive().nullable(),
     firstPurchaseOnly: z.boolean(),
     newCustomerOnly: z.boolean(),
@@ -98,6 +104,7 @@ export const cashbackOfferSchema = z.object({
   }),
   validFrom: isoDateSchema,
   validTo: isoDateSchema,
+  expiry: z.enum(["estimated", "unknown"]).optional(),
   source: z.object({
     type: z.enum(["official", "editorial", "manual", "community"]),
     url: z.string().url().nullable(),

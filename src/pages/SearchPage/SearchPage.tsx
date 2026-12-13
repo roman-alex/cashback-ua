@@ -5,6 +5,7 @@ import { ResultList } from "@/components/ResultList/ResultList";
 import { SearchInput } from "@/components/SearchInput/SearchInput";
 import { evaluateSearchResults } from "@/features/offer-evaluation/evaluateSearchResults";
 import { getDefaultCategoryOffers } from "@/features/offer-evaluation/getDefaultCategoryOffers";
+import { buildOfferSearch } from "@/features/search/searchIndex";
 import { formatUkrainianPeriod } from "@/lib/dates/period";
 import { cn } from "@/lib/utils";
 import { useCashbackData } from "@/hooks/useCashbackData";
@@ -12,6 +13,7 @@ import { useCurrentPeriod } from "@/hooks/useCurrentPeriod";
 import type { Bank } from "@/types/cashback";
 
 const bankFilterStorageKey = "cashback-ua-disabled-bank-ids";
+const creditPriorityKey = "cashback-ua-credit-priority";
 
 export function SearchPage() {
   const period = useCurrentPeriod();
@@ -19,39 +21,34 @@ export function SearchPage() {
   const [query, setQuery] = useState("");
   const [isBankFilterOpen, setIsBankFilterOpen] = useState(false);
   const [disabledBankIds, setDisabledBankIds] = useStoredDisabledBankIds();
-  const isDefaultMode = query.trim().length === 0;
-  const enabledBankIds = useMemo(() => {
-    if (cashbackData.status !== "available") {
-      return new Set<string>();
+  const [creditPriority, setCreditPriority] = useState(() => {
+    try {
+      return window.localStorage.getItem(creditPriorityKey) !== "false";
+    } catch {
+      return true;
     }
-
-    return new Set(
-      cashbackData.staticData.banks
-        .filter((bank) => !disabledBankIds.includes(bank.id))
-        .map((bank) => bank.id)
+  });
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(creditPriorityKey, String(creditPriority));
+    } catch {
+      // The preference still works for this session in private browsing.
+    }
+  }, [creditPriority]);
+  const isDefaultMode = query.trim().length === 0;
+  const catalog = useMemo(() => {
+    if (cashbackData.status !== "available") return null;
+    const offers = cashbackData.currentMonthOffers.data.offers.filter(
+      (offer) => !disabledBankIds.includes(offer.bankId)
     );
+    return { offers, search: buildOfferSearch(offers, cashbackData.staticData) };
   }, [cashbackData, disabledBankIds]);
-  const filteredOffers =
-    cashbackData.status === "available"
-      ? cashbackData.currentMonthOffers.data.offers.filter((offer) =>
-          enabledBankIds.has(offer.bankId)
-        )
-      : [];
 
-  const visibleOffers =
-    cashbackData.status === "available"
-      ? isDefaultMode
-        ? getDefaultCategoryOffers({
-            offers: filteredOffers,
-            period,
-          })
-        : evaluateSearchResults({
-            offers: filteredOffers,
-            staticData: cashbackData.staticData,
-            query,
-            period,
-          }).evaluatedOffers
-      : [];
+  const visibleOffers = !catalog
+    ? []
+    : isDefaultMode
+      ? getDefaultCategoryOffers({ offers: catalog.offers, creditPriority, period })
+      : evaluateSearchResults({ search: catalog.search, creditPriority, query, period }).evaluatedOffers;
   const hasResults = visibleOffers.length > 0;
 
   return (
@@ -74,7 +71,7 @@ export function SearchPage() {
           period={period}
         />
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-2">
           <div className="space-y-2">
             <h1 className="px-0.5 text-2xl font-semibold leading-8">
               Кешбек та знижки
@@ -111,6 +108,22 @@ export function SearchPage() {
                 }
               />
             ) : null}
+            <label className="flex min-h-11 cursor-pointer items-center gap-2.5 px-0.5 text-sm font-medium">
+              <input
+                className="h-5 w-5 shrink-0 cursor-pointer rounded accent-primary focus-visible:ring-2 focus-visible:ring-ring"
+                type="checkbox"
+                checked={creditPriority}
+                onChange={(event) => setCreditPriority(event.currentTarget.checked)}
+                aria-label="Пріоритет кредитних коштів"
+                aria-describedby="credit-priority-help"
+              />
+              <span>
+                Пріоритет кредитних коштів
+                <span id="credit-priority-help" className="block text-xs font-normal text-muted-foreground">
+                  {creditPriority ? "Кешбек за кредитні кошти" : "Найвищий кешбек за обома типами коштів"}
+                </span>
+              </span>
+            </label>
           </div>
 
           {hasResults ? (
@@ -124,7 +137,7 @@ export function SearchPage() {
               title={isDefaultMode ? "Немає категорій" : "Немає збігів"}
               text={
                 isDefaultMode
-                  ? "Додайте банківські категорії поточного місяця, щоб показати стартовий список."
+                  ? "Перевірте фільтр банків або змініть пріоритет коштів."
                   : "Спробуйте іншу назву магазину, сервісу або категорії."
               }
             />
@@ -160,6 +173,7 @@ function BankFilterPanel({
                   : "bg-muted text-muted-foreground"
               )}
               key={bank.id}
+              aria-pressed={isEnabled}
               onClick={() => onToggleBank(bank.id)}
               type="button"
             >
@@ -190,10 +204,11 @@ function useStoredDisabledBankIds() {
   });
 
   useEffect(() => {
-    window.localStorage.setItem(
-      bankFilterStorageKey,
-      JSON.stringify(disabledBankIds)
-    );
+    try {
+      window.localStorage.setItem(bankFilterStorageKey, JSON.stringify(disabledBankIds));
+    } catch {
+      // Storage may be disabled.
+    }
   }, [disabledBankIds]);
 
   return [disabledBankIds, setDisabledBankIds] as const;
