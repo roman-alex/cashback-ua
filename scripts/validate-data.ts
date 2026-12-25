@@ -127,6 +127,32 @@ function validateUniqueIds(
   }
 }
 
+function validateHierarchy(categories: CashbackCategory[]) {
+  const byId = new Map(categories.map((category) => [category.id, category]));
+  const checked = new Set<string>();
+  const visiting = new Set<string>();
+  function visit(category: CashbackCategory) {
+    if (checked.has(category.id)) return;
+    visiting.add(category.id);
+    for (const parentId of category.parentIds ?? []) {
+      const parent = byId.get(parentId);
+      if (!parent || visiting.has(parentId)) {
+        addIssue({
+          filename: "categories.json",
+          entityId: category.id,
+          field: "parentIds",
+          message: parent ? `Cycle through "${parentId}"` : `Unknown parent "${parentId}"`,
+        });
+      } else {
+        visit(parent);
+      }
+    }
+    visiting.delete(category.id);
+    checked.add(category.id);
+  }
+  categories.forEach(visit);
+}
+
 function validateReferences({
   banks,
   cards,
@@ -292,6 +318,28 @@ function validateOfferBusinessRules(
     });
   }
 
+  const { rates, type, upTo, value } = offer.reward;
+  if (rates) {
+    const known = Object.values(rates).filter((rate) => rate !== null);
+    const maxRate = known.length ? Math.max(...known) : value;
+    if (type !== "percent" || (upTo ? maxRate > value : maxRate !== value)) {
+      addIssue({
+        filename,
+        entityId: offer.id,
+        field: "reward.rates",
+        message: "Funding rates must match the maximum percentage",
+      });
+    }
+  } else if (period >= "2026-12" && offer.type === "category" && type === "percent" &&
+      offer.fundingSources.length > 1) {
+    addIssue({
+      filename,
+      entityId: offer.id,
+      field: "reward.rates",
+      message: "Provide credit and own rates for bank categories. Set both to null for a shared rate.",
+    });
+  }
+
   if (offer.activation.mode === "automatic") {
     if (offer.activation.requiredBeforePurchase) {
       addIssue({
@@ -338,6 +386,7 @@ async function main() {
 
   if (categories) {
     validateUniqueIds("categories.json", categories);
+    validateHierarchy(categories);
   }
 
   if (merchants) {

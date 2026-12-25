@@ -1,3 +1,4 @@
+import { selectReward } from "@/lib/cashback/rewards";
 import type {
   CashbackOffer,
   EvaluatedOffer,
@@ -8,6 +9,7 @@ export interface EvaluationInput {
   offer: CashbackOffer;
   match: OfferSearchMatch;
   period: string;
+  creditPriority?: boolean;
   currentDate?: Date;
 }
 
@@ -17,16 +19,21 @@ export function evaluateOffer(input: EvaluationInput): EvaluatedOffer {
     match,
     offer,
     period,
+    creditPriority = true,
   } = input;
+  const reward = selectReward(offer, creditPriority);
   const isCurrentlyValid = isOfferCurrentlyValid(offer, period, currentDate);
   const missingRequirements: string[] = [];
 
   if (!isCurrentlyValid) {
     missingRequirements.push("offer-not-currently-valid");
   }
+  if (offer.conditions.locked) missingRequirements.push("locked");
+  if (reward.rewardValue === null) missingRequirements.push("rate-unavailable");
 
   return {
     offer,
+    ...reward,
     isCurrentlyValid,
     isApplicable: missingRequirements.length === 0,
     match,

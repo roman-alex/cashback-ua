@@ -75,7 +75,7 @@ Static data lives in `public/data` and is loaded at runtime with `fetch`, so cas
 
 TypeScript domain types are in `src/types/cashback.ts`. Zod schemas are in `src/schemas/data.ts`.
 
-Current data includes July 2026 PUMB and monobank offers transcribed from screenshots. Add or update cashback data only from verified screenshots or sources before release.
+The December 2026 catalog covers seven banks. Use verified screenshots or sources when updating offers.
 
 ## Adding Data
 
@@ -95,6 +95,8 @@ Add an item to `public/data/merchants.json`. `categoryIds` must point to existin
 
 Add an item to `public/data/categories.json` with aliases and MCC codes. Use Ukrainian and English aliases where useful for search.
 
+Optional `parentIds` link a narrower category to one or more broader categories. For example, `kids-clothing` has both `clothing` and `toys` (children's goods) as parents. Search follows these links transitively. Only bank categories appear as broader suggestions. Use the offer's own `categoryIds` for confirmed coverage and keep its primary category first. The validator checks parent references and cycles.
+
 ### Create a Monthly Offers File
 
 Create `public/data/offers/YYYY-MM.json` with:
@@ -106,6 +108,14 @@ Create `public/data/offers/YYYY-MM.json` with:
 Then add the period to `public/data/offers/index.json`.
 
 Offer IDs must include the period, for example `pumb-2026-07-kims`.
+
+Starting in December 2026, set `reward.rates` on bank categories with both funding sources. For a category paying 0.75% on credit and 10% on own funds, use `"rates": { "credit": 0.75, "own": 10 }` and `"value": 10`. If only one source has a published rate, set the other to `null`. When no breakdown is published, set both to `null` for a bank category or omit `rates` for a partner offer. The comparison then uses `reward.value` for every allowed source in `fundingSources`. Set `reward.upTo` for an advertised ceiling.
+
+Mark discounts with `reward.promotion: "discount"` and promo codes with `reward.promotion: "promo-code"`. Keep the unit in `reward.type` (`percent` or `fixed`). Use `points` for Cash’u amounts and `benefit` for gifts.
+
+Keep `conditions.notes` customer-facing. `conditions.categoryLimit` is the number of monthly choices and `conditions.locked` records a lock visible in the source. Set `channels` to `null` for an unspecified payment channel. When the exact end date is missing, use `expiry: "estimated"` for a calculated date or `expiry: "unknown"` for a catalog cutoff.
+
+The guaranteed Kasta clothing category was verified separately using [the bank's cashback terms](https://creditdnepr.com.ua/pryvatnym-osobam/platizni-kartki/cashback) and the [December rate breakdown](https://walletpro.com.ua/categorycashback/). Pharmacy and beauty salon coverage is described in [the loyalty program rules, page 8](https://creditdnepr.com.ua/sites/default/files/programa_loyalnosti_z_30.06.2026.pdf#page=8).
 
 ## Validation
 
@@ -122,6 +132,8 @@ Validation errors include the filename, entity ID, field, and human-readable mes
 ## Search
 
 The main screen searches current-month offers and shows one ranked result list. The app does not infer whether a cashback is personally activated for the user.
+
+Credit priority is on by default. Turn it off to compare the best available rate across both funding sources. The browser remembers this preference and the selected banks. Search lists bank categories first, merchant cashback second, and discounts, promo codes, points and gifts last. Within each group, direct matches precede related categories and the selected rate ranks equally relevant results. Unavailable offers and then locked offers appear at the end of their own group. The starting list includes tied winners for each primary category.
 
 Search supports merchant names, merchant aliases, category names, category aliases, and bank names. MCC codes stay in the data model for validation and offer details, but are not used as a user-facing search input.
 

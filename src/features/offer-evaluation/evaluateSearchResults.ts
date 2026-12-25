@@ -1,16 +1,18 @@
 import { evaluateOffer } from "@/features/offer-evaluation/evaluateOffer";
 import { sortEvaluatedOffers } from "@/features/offer-ranking/sortResults";
-import { searchOffers } from "@/features/search/searchIndex";
+import { buildOfferSearch } from "@/features/search/searchIndex";
 import type { StaticCashbackData } from "@/lib/static-data/staticDataRepository";
-import type { EvaluatedOffer } from "@/types/cashback";
+import type { CashbackOffer, EvaluatedOffer } from "@/types/cashback";
 
-export interface EvaluateSearchInput {
-  offers: Parameters<typeof searchOffers>[0];
-  staticData: StaticCashbackData;
+export type EvaluateSearchInput = {
   query: string;
   period: string;
+  creditPriority?: boolean;
   currentDate?: Date;
-}
+} & (
+  | { search: ReturnType<typeof buildOfferSearch> }
+  | { offers: CashbackOffer[]; staticData: StaticCashbackData }
+);
 
 export interface EvaluateSearchOutput {
   evaluatedOffers: EvaluatedOffer[];
@@ -19,21 +21,21 @@ export interface EvaluateSearchOutput {
 export function evaluateSearchResults(
   input: EvaluateSearchInput
 ): EvaluateSearchOutput {
-  const searchResults = searchOffers(
-    input.offers,
-    input.query,
-    input.staticData
-  );
-  const evaluatedOffers = searchResults
+  const search = "search" in input
+    ? input.search
+    : buildOfferSearch(input.offers, input.staticData);
+  const evaluatedOffers = search(input.query)
     .map((result) =>
       evaluateOffer({
+        creditPriority: input.creditPriority,
         offer: result.offer,
         match: result.match,
         period: input.period,
         currentDate: input.currentDate,
       })
     )
-    .filter((offer) => offer.isApplicable);
+    // Locked and unavailable offers remain visible at the end of their group.
+    .filter((offer) => offer.isCurrentlyValid);
 
   return {
     evaluatedOffers: sortEvaluatedOffers(evaluatedOffers),
