@@ -3340,5 +3340,238 @@
     ],
     "mccCodes": [],
     "active": true
+  },
+  {
+    "id": "starylev",
+    "name": "Видавництво Старого Лева",
+    "aliases": [
+      "ВСЛ",
+      "Старий Лев",
+      "Старого Лева",
+      "starylev",
+      "starylev.com.ua"
+    ],
+    "categoryIds": [
+      "books"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "hootir",
+    "name": "HOOTIR",
+    "aliases": [
+      "Хутір",
+      "Хутир"
+    ],
+    "categoryIds": [
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "luckyreef",
+    "name": "LUCKYREEF",
+    "aliases": [
+      "Lucky Reef",
+      "Лакі Ріф"
+    ],
+    "categoryIds": [
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "franke-market",
+    "name": "Franke-Market",
+    "aliases": [
+      "Franke",
+      "Franke Market",
+      "Франке"
+    ],
+    "categoryIds": [
+      "kitchen-appliances"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "lavina",
+    "name": "Парк розваг Лавина",
+    "aliases": [
+      "Лавина",
+      "Лавіна",
+      "Lavina",
+      "Парк розваг Лавіна"
+    ],
+    "categoryIds": [
+      "entertainment",
+      "active-leisure"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "aliexpress",
+    "name": "AliExpress",
+    "aliases": [
+      "Ali Express",
+      "Аліекспрес",
+      "Алі Експрес",
+      "Аліекспресс"
+    ],
+    "categoryIds": [
+      "marketplaces"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "allegro",
+    "name": "Allegro",
+    "aliases": [
+      "Аллегро",
+      "Алегро"
+    ],
+    "categoryIds": [
+      "marketplaces"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "click-ua",
+    "name": "Click.ua",
+    "aliases": [
+      "Click",
+      "Клік",
+      "Клік юа"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "avtopro",
+    "name": "Avtopro",
+    "aliases": [
+      "Автопро",
+      "Авто Про",
+      "Avto.pro"
+    ],
+    "categoryIds": [
+      "auto"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "breezy",
+    "name": "Breezy",
+    "aliases": [
+      "Брізі"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sportano",
+    "name": "Sportano",
+    "aliases": [
+      "Спортано"
+    ],
+    "categoryIds": [
+      "shoes",
+      "clothing"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "maslo-tom",
+    "name": "Maslo Tom",
+    "aliases": [
+      "Масло Том",
+      "MasloTom"
+    ],
+    "categoryIds": [
+      "products"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "mta",
+    "name": "MTA",
+    "aliases": [
+      "МТА",
+      "MTA.ua"
+    ],
+    "categoryIds": [
+      "electronics"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "payoneer",
+    "name": "Payoneer",
+    "aliases": [
+      "Пайонір",
+      "Пейонір",
+      "Пейонер"
+    ],
+    "categoryIds": [
+      "money-transfers"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "sani-denti",
+    "name": "Sani Denti",
+    "aliases": [
+      "SaniDenti",
+      "Сані Денті"
+    ],
+    "categoryIds": [
+      "beauty"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "yoco",
+    "name": "YoCo",
+    "aliases": [
+      "Yo Co",
+      "Йоко",
+      "Спешелті кава YoCo"
+    ],
+    "categoryIds": [
+      "coffee"
+    ],
+    "mccCodes": [],
+    "active": true
+  },
+  {
+    "id": "ekabeauty",
+    "name": "EKABEAUTY",
+    "aliases": [
+      "EKA Beauty",
+      "Ека Бʼюті"
+    ],
+    "categoryIds": [
+      "beauty"
+    ],
+    "mccCodes": [],
+    "active": true
   }
 ]
